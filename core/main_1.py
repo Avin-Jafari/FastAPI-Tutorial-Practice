@@ -1,4 +1,5 @@
-from fastapi import FastAPI
+from fastapi import FastAPI,Query
+from typing import Optional,Annotated
 import random
 app = FastAPI()
 
@@ -21,7 +22,13 @@ def create_name(name:str):
     return obj
 
 @app.get("/names")
-def retrieve_names_list():
+# def retrieve_names_list(q : str | None = None)
+#def retrieve_names_list(q :Optional(str) = None)
+#def retrieve_names_list(q :Annotated[str | None , Query(max_length=50)] = None):
+#def retrieve_names_list(q :str | None , Query(default= None,max_length =50)):
+def retrieve_names_list(q : str | None = None):
+    if q: 
+        return [item for item in data_list if item["name"] == q]
     return data_list
 #/names/:id (GET(RETRIEVE),PUT/PATCH(UPDATE),DELETE(DELETE))
 @app.get("/names/{name_id}")
